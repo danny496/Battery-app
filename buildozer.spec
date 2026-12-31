@@ -7,7 +7,7 @@ source.dir = .
 source.include_exts = py,png,jpg,kv,atlas
 version = 1.0
 
-requirements = python3,kivy,pyjnius
+requirements = python3==3.12.10,hostpython3==3.12.10,kivy,pyjnius
 
 orientation = portrait
 fullscreen = 0
