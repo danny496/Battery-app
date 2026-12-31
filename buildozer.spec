@@ -20,6 +20,7 @@ android.archs = arm64-v8a
 android.build_tools_version = 35.0.0
 android.sdk_path = /usr/local/lib/android/sdk
 android.ndk_path = /usr/local/lib/android/sdk/ndk/28.2.13676358
+android.skip_update = True
 
 [buildozer]
 
