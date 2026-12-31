@@ -66,6 +66,30 @@ jobs:
         run: |
           pip install --user --upgrade buildozer cython
 
+      - name: Pin python-for-android build tools request
+        run: |
+          python - <<'PY'
+          import site
+          from pathlib import Path
+
+          roots = [Path(site.getusersitepackages()), Path(site.getsitepackages()[0])]
+          changed = []
+          for root in roots:
+              if not root.exists():
+                  continue
+              for file in root.rglob("*.py"):
+                  try:
+                      source = file.read_text(encoding="utf-8")
+                  except (UnicodeDecodeError, OSError):
+                      continue
+                  if "38.0.0rc2" in source:
+                      file.write_text(source.replace("38.0.0rc2", "35.0.0"), encoding="utf-8")
+                      changed.append(str(file))
+          print("Patched:", changed)
+          if not changed:
+              raise SystemExit("Could not find Build Tools 38.0.0rc2 reference to patch")
+          PY
+
       - name: Build APK
         run: |
           export PATH="$HOME/.local/bin:$PATH"
