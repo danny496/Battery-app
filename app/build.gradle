@@ -1,0 +1,16 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'org.oliom.batteryapp'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'org.oliom.batteryapp'
+        minSdk 23
+        targetSdk 28
+        versionCode 1
+        versionName '1.0'
+    }
+}
